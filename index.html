@@ -72,20 +72,25 @@ header.scrolled .nav{padding:12px clamp(18px,4vw,28px)}
 .drawer a{font-family:var(--serif);font-size:26px}
 .drawer .close{position:absolute;top:26px;right:26px;font-size:34px;color:var(--gold);background:none;border:none;cursor:pointer}
 
-/* ===== ENTRANCE ANIMATION SYSTEM ===== */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
-.reveal.in{opacity:1;transform:translateY(0)}
-.reveal-blur{opacity:0;transform:translateY(18px);filter:blur(3px);transition:opacity .75s var(--ease),transform .75s var(--ease),filter .75s var(--ease)}
-.reveal-blur.in{opacity:1;transform:translateY(0);filter:blur(0)}
+/* ===== ENTRANCE ANIMATION SYSTEM =====
+   All hidden states require body.anim (added by JS). If JS fails,
+   everything stays fully visible — no blank sections. */
+.reveal,.reveal-blur,.card-reveal{transition:opacity .75s var(--ease),transform .75s var(--ease),filter .75s var(--ease)}
+body.anim .reveal{opacity:0;transform:translateY(24px)}
+body.anim .reveal.in{opacity:1;transform:translateY(0)}
+body.anim .reveal-blur{opacity:0;transform:translateY(18px);filter:blur(3px)}
+body.anim .reveal-blur.in{opacity:1;transform:translateY(0);filter:blur(0)}
 .tline{display:block;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));margin:16px 0 18px;transition:width .65s var(--ease) .15s}
-.tline.in{width:72px}
+.tline.in,body:not(.anim) .tline{width:72px}
 .tline.center{margin-left:auto;margin-right:auto}
-.img-reveal{overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease)}
-.img-reveal img{transform:scale(1.08);transition:transform 1.2s var(--ease)}
-.img-reveal.in{clip-path:inset(0 0 0 0)}
-.img-reveal.in img{transform:scale(1)}
-.card-reveal{opacity:0;transform:translateY(32px) scale(.98);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.card-reveal.in{opacity:1;transform:translateY(0) scale(1)}
+.img-reveal{overflow:hidden;transition:clip-path 1s var(--ease)}
+body.anim .img-reveal{clip-path:inset(0 100% 0 0)}
+body.anim .img-reveal.in{clip-path:inset(0 0 0 0)}
+.img-reveal img{transition:transform 1.2s var(--ease)}
+body.anim .img-reveal img{transform:scale(1.08)}
+body.anim .img-reveal.in img{transform:scale(1)}
+body.anim .card-reveal{opacity:0;transform:translateY(32px) scale(.98)}
+body.anim .card-reveal.in{opacity:1;transform:translateY(0) scale(1)}
 
 /* ===== HERO ===== */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 clamp(48px,8vh,70px);overflow:hidden}
@@ -744,6 +749,10 @@ footer{background:var(--navy-deep);border-top:1px solid rgba(200,164,93,.14);pad
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE = matchMedia('(max-width: 760px)').matches;
 
+/* Enable animated hidden states only when JS runs.
+   If reduced-motion, we never hide (CSS stays visible). */
+if(!RM) document.body.classList.add('anim');
+
 addEventListener('load',()=>document.body.classList.add('loaded'));
 
 /* header */
@@ -767,10 +776,25 @@ document.querySelectorAll('.stagger').forEach(c=>{
 
 /* reveal observer */
 const targets='.reveal,.reveal-blur,.img-reveal,.card-reveal,.tline,.partner,.area,.tstep,.timeline';
-const io=new IntersectionObserver((es)=>es.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-}),{threshold:.16,rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll(targets).forEach(el=>io.observe(el));
+const revealAll=()=>document.querySelectorAll(targets).forEach(el=>el.classList.add('in'));
+if(RM || !('IntersectionObserver' in window)){
+  revealAll();
+}else{
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+  }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll(targets).forEach(el=>io.observe(el));
+  /* SAFETY NET: anything still hidden after 2.5s (e.g. lazy-img race,
+     observer quirk) gets force-revealed so no section stays blank. */
+  setTimeout(()=>{
+    document.querySelectorAll(targets).forEach(el=>{
+      if(!el.classList.contains('in')){
+        const r=el.getBoundingClientRect();
+        if(r.top < innerHeight*1.2) el.classList.add('in');
+      }
+    });
+  },2500);
+}
 /* timeline steps stagger */
 document.querySelectorAll('.tstep').forEach((s,i)=>s.style.transitionDelay=(i*120+200)+'ms');
 

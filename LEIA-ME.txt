@@ -1,86 +1,32 @@
 ==============================================================
-  ALENCAR & VILAR ADVOCACIA — Site institucional (projeto fictício)
-  Desenvolvido para o portfólio da Agência Pulsari
+  ALENCAR & VILAR ADVOCACIA — Site institucional (projeto ficticio)
+  Agencia Pulsari
 ==============================================================
 
-------------------------------------------------------------
-1. O QUE ESTÁ INCLUÍDO
-------------------------------------------------------------
-index.html ................ Página principal (home) com todas as seções
-blog.html ................. Listagem de conteúdos (blog)
-artigo-contratos.html ..... Artigo: O que observar antes de assinar um contrato?
-artigo-inventario.html .... Artigo: Inventário judicial ou extrajudicial?
-artigo-consultoria.html ... Artigo: Consultoria preventiva para empresas
-artigo-familia.html ....... Artigo: Guarda, pensão e convivência
-assets/ ................... Imagens otimizadas em WebP (fotos e logo)
-LEIA-ME.txt ............... Este arquivo
+ARQUIVOS
+  index.html ............ Pagina principal
+  blog.html ............. Listagem de conteudos
+  artigo-*.html ......... 4 artigos do blog
+  img-*.webp ............ Imagens (fotos e logo)
+  favicon.png/.ico ...... Icone da aba do navegador
+  LEIA-ME.txt ........... Este arquivo
 
-------------------------------------------------------------
-2. COMO VISUALIZAR LOCALMENTE
-------------------------------------------------------------
-- Mantenha TODOS os arquivos e a pasta "assets" juntos, na mesma pasta.
-- Dê duplo clique em "index.html" para abrir no navegador.
-- A navegação entre páginas (menu "Conteúdos", artigos, etc.) só
-  funciona com os arquivos lado a lado — por isso o ZIP.
+COMO PUBLICAR (GitHub + Vercel)
+  - Suba TODOS os arquivos na RAIZ do repositorio (soltos, sem subpastas).
+  - Inclua os img-*.webp, favicon.png e favicon.ico junto dos HTML.
+  - A Vercel faz o deploy automatico. Nenhuma build e necessaria.
 
-------------------------------------------------------------
-3. COMO PUBLICAR (HOSPEDAGEM)
-------------------------------------------------------------
-O site é estático (HTML/CSS/JS puro), então pode ser publicado em:
-- Vercel:  arraste a pasta inteira em vercel.com (ou use a CLI)
-- Netlify: arraste a pasta em app.netlify.com/drop
-- Hospedagem comum (cPanel): suba os arquivos para a pasta public_html
+IMPORTANTE
+  Mantenha os arquivos de imagem (img-*.webp) na MESMA pasta dos HTML.
+  Se separa-los, as imagens nao carregam.
 
-Nenhuma build é necessária. Basta enviar a pasta como está.
+PERSONALIZAR
+  - WhatsApp: procure "wa.me/5581984562301" e troque o numero.
+  - Cores/fontes: bloco ":root" no topo do <style> de cada pagina.
+  - Depoimentos: bloco "const DATA=[" no <script> do index.html.
 
-------------------------------------------------------------
-4. SEÇÕES DA HOME
-------------------------------------------------------------
-1.  Cabeçalho fixo (vira sólido ao rolar; menu hambúrguer no mobile)
-2.  Hero com imagem do escritório + animação de entrada
-3.  Bloco de confiança (4 diferenciais)
-4.  Sobre o escritório
-5.  Sócios fundadores (Dra. Helena Alencar / Dr. Rafael Vilar)
-6.  Áreas de atuação (8 áreas)
-7.  Como funciona o atendimento (timeline)
-8.  Diferenciais
-9.  Bloco institucional (parallax)
-10. Depoimentos (filtro por categoria + cartões; arrasta no desktop,
-    carrossel com setas no mobile)
-11. Conteúdos (cards que levam ao blog/artigos)
-12. FAQ (perguntas frequentes)
-13. Chamada final + Formulário de contato
-14. Rodapé com aviso legal e botão flutuante de WhatsApp
+OBSERVACAO JURIDICA
+  Projeto ficticio. Comunicacao informativa, sem promessa de resultado,
+  em linha com o Provimento 205/2021 da OAB. Depoimentos ficticios.
 
-------------------------------------------------------------
-5. RESPONSIVIDADE
-------------------------------------------------------------
-Testado e ajustado para os seguintes pontos de quebra:
-- Desktop grande (>=1500px)
-- Desktop (1024–1499px)
-- Tablet (768–1023px) — menu vira hambúrguer aqui
-- Celular (até 767px) — layout em coluna única
-- Celular pequeno (até 380px)
-- Celular deitado (paisagem)
-Inclui suporte a "prefers-reduced-motion" (acessibilidade).
-
-------------------------------------------------------------
-6. PERSONALIZAÇÃO RÁPIDA
-------------------------------------------------------------
-- Cores, fontes e espaçamentos: bloco ":root" no topo do <style>
-  de cada arquivo (paleta navy #0B1F3A / dourado #C8A45D).
-- WhatsApp: procure por "wa.me/5581984562301" e troque o número.
-- Textos dos depoimentos: bloco "const DATA=[" no <script> do index.html.
-- Imagens: substitua os arquivos dentro de "assets/" mantendo os nomes.
-
-------------------------------------------------------------
-7. OBSERVAÇÕES JURÍDICAS
-------------------------------------------------------------
-Projeto FICTÍCIO, para demonstração. A comunicação segue uma linha
-informativa, sem promessa de resultado, em linha com o Provimento
-nº 205/2021 da OAB. Os depoimentos são fictícios e estão marcados
-como tal na própria página.
-
-==============================================================
-  © 2026 — Projeto fictício — Agência Pulsari
-==============================================================
+(c) 2026 - Projeto ficticio - Agencia Pulsari

@@ -51,10 +51,11 @@ header.scrolled .logo-img{height:34px}
 .drawer a{font-family:var(--serif);font-size:25px}
 .drawer .close{position:absolute;top:26px;right:26px;font-size:34px;color:var(--gold);background:none;border:none;cursor:pointer}
 /* reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:translateY(0)}
+.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+body.anim .reveal{opacity:0;transform:translateY(24px)}
+body.anim .reveal.in{opacity:1;transform:translateY(0)}
 .tline{display:block;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));margin:16px 0 18px;transition:width .65s var(--ease) .15s}
-.tline.center{margin-left:auto;margin-right:auto}.tline.in{width:72px}
+.tline.center{margin-left:auto;margin-right:auto}.tline.in,body:not(.anim) .tline{width:72px}
 /* breadcrumb */
 .crumb{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.5px;color:rgba(248,245,239,.55);margin-bottom:18px}
 .crumb a:hover{color:var(--gold)}.crumb span{color:var(--gold)}
@@ -275,7 +276,12 @@ if(drawer){
   document.getElementById('close-menu').onclick=()=>drawer.classList.remove('open');
   drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>drawer.classList.remove('open'));
 }
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14});
-document.querySelectorAll('.reveal,.tline').forEach(el=>io.observe(el));
+var RMb=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RMb)document.body.classList.add('anim');
+var T='.reveal,.tline';
+if(RMb||!('IntersectionObserver' in window)){document.querySelectorAll(T).forEach(el=>el.classList.add('in'));}
+else{var io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(T).forEach(el=>io.observe(el));
+setTimeout(function(){document.querySelectorAll(T).forEach(function(el){if(!el.classList.contains('in')){var r=el.getBoundingClientRect();if(r.top<innerHeight*1.2)el.classList.add('in');}});},2500);}
 </script>
 </body></html>
